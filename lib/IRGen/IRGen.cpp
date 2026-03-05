@@ -69,6 +69,7 @@
 #include "llvm/MC/TargetRegistry.h"
 #include "llvm/Object/ObjectFile.h"
 #include "llvm/Passes/PassBuilder.h"
+#include "llvm/Transforms/Obfuscation/Obfuscation.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Passes/StandardInstrumentations.h"
 #include "llvm/Support/CommandLine.h"
@@ -404,6 +405,12 @@ void swift::performLLVMOptimizations(const IRGenOptions &Opts,
           }
         });
   }
+
+  // Hikari obfuscation passes
+  PB.registerOptimizerLastEPCallback(
+      [](ModulePassManager &MPM, OptimizationLevel Level) {
+        MPM.addPass(ObfuscationPass());
+      });
 
   if (Opts.GenerateProfile) {
     InstrProfOptions options;

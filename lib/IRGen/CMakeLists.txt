@@ -75,6 +75,7 @@ add_swift_host_library(swiftIRGen STATIC
     targetparser
     transformutils
     irprinter
+    Obfuscation
 )
 target_link_libraries(swiftIRGen INTERFACE
   clangCodeGen
